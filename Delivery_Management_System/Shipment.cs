@@ -4,13 +4,13 @@ using System.Text;
 
 namespace Delivery_Management_System
 {
-    internal struct Shipment
+    internal class Shipment
     {
         #region Fields
 
         string trackingCode = "UnKnown";
         string description = "UnKnown";
-        double weight =1;
+        decimal weight =1;
         decimal deliveryFee = 50;
         #endregion
 
@@ -37,7 +37,7 @@ namespace Delivery_Management_System
             }
            
         }
-        public double Weight
+        public decimal Weight
         {
             get => weight;
             set
@@ -56,13 +56,13 @@ namespace Delivery_Management_System
             }
         }
        
-        public decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5);
+        public virtual decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5);
 
         #endregion
 
         #region Constructors
 
-        public Shipment (string trackingCode ,string description, double weight , decimal deliveryFee ,DeliveryAddress destination)
+        public Shipment (string trackingCode ,string description, decimal weight , decimal deliveryFee ,DeliveryAddress destination)
         {
             TrackingCode = trackingCode;
             Description = description;
@@ -84,7 +84,7 @@ namespace Delivery_Management_System
             DeliveryFee = newfee;
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Delivary Info : \n{Destination.GetFullAddress()}\nTracking code : {TrackingCode}\n" +
                               $"Description : {Description}\nWeight : {Weight}\n" +

@@ -7,7 +7,7 @@ namespace Delivery_Management_System
     internal static class InputHandler
     {
 
-        static int GetInt(string InputNeed)
+        public static int GetInt(string InputNeed)
         {
             while (true)
             {
@@ -18,7 +18,7 @@ namespace Delivery_Management_System
                     return res;
             }
         }
-        static decimal GetDecimal(string InputNeed)
+        public static decimal GetDecimal(string InputNeed)
         {
             while (true)
             {
@@ -30,7 +30,7 @@ namespace Delivery_Management_System
             }
         }
 
-        static double GetDouble(string InputNeed)
+        public static double GetDouble(string InputNeed)
         {
             while (true)
             {
@@ -41,31 +41,52 @@ namespace Delivery_Management_System
                     return res;
             }
         }
-        public static Shipment GetShipmentFromUser()
+
+        public static string GetString(string InputNeed)
         {
-            Console.Write("Traking code : ");
-            string TrackingCode = Console.ReadLine()!;
-
-            Console.Write("Description : ");
-            string Description = Console.ReadLine()!;
-
-            double Weight = GetDouble("Weight");
+            while (true)
+            {
+                Console.WriteLine($"{InputNeed} : ");
+                string userinput = Console.ReadLine()!;
+                if (string.IsNullOrWhiteSpace(userinput))
+                    Console.WriteLine("Invalid Input , please try again");
+                else
+                    return userinput;
+            }
+        }
+        public static StandardShipment GetStanderedShipmentFromUser()
+        {
+            string TrackingCode = GetString("Tracking code");
+            string Description = GetString("Description");
+            decimal Weight = GetDecimal("Weight");
             decimal Fee = GetDecimal("Fee");
-
-            Console.Write("City : ");
-            string City = Console.ReadLine()!;
-
-            Console.Write("Street : ");
-            string Street = Console.ReadLine()!;
-
+            string City = GetString("City");
+            string Street = GetString("Street");
             int BuldingNumber = GetInt("BuldingNumber");
             
+            return new StandardShipment(TrackingCode, Description, Weight, Fee,
+                new DeliveryAddress(City, Street, BuldingNumber)); ;
 
-            DeliveryAddress DelivaryAddressObj = new DeliveryAddress(City, Street, BuldingNumber);
-            Shipment ShipmentObj = new Shipment(TrackingCode, Description, Weight, Fee, DelivaryAddressObj);
+        }
+        public static ExpressShipment GetExpressShipment()
+        {
+            StandardShipment tempObj = GetStanderedShipmentFromUser();
 
-            return ShipmentObj;
+            decimal extrafee = GetDecimal("Extra Fee");
 
+            return  new ExpressShipment(tempObj.TrackingCode, tempObj.Description,
+                tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, extrafee);
+        }
+
+        public static InternationalShipment GetInternationalShipment()
+        {
+            StandardShipment tempObj = GetStanderedShipmentFromUser();
+
+            string DestinationCountry = GetString("Destination Country");
+            decimal CustomsFee = GetDecimal("CustomsFee");
+
+            return new InternationalShipment(tempObj.TrackingCode, tempObj.Description
+                , tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, DestinationCountry, CustomsFee);
         }
     }
 }
